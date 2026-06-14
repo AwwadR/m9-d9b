@@ -26,10 +26,26 @@ from queries.warmups import q1_list_recipes, q2_filter_by_cuisine, q3_subclass_t
 
 
 def test_q1_list_recipes_returns_all_five(driver):
-    """Replace this body with your own assertion(s)."""
-    pytest.fail("Not implemented — write your test here")
+    cypher = q1_list_recipes()
+
+    with driver.session() as session:
+        rows = list(session.run(cypher))
+
+    names = {row["name"] for row in rows}
+
+    assert len(names) == 5
+    assert "Margherita Pizza" in names
+    assert "Mapo Tofu" in names
 
 
 def test_q3_traversal_picks_up_subclasses(driver):
-    """Replace this body with your own assertion(s)."""
-    pytest.fail("Not implemented — write your test here")
+    cypher, params = q3_subclass_traversal("Chinese")
+
+    with driver.session() as session:
+        rows = list(session.run(cypher, params))
+
+    names = {row["name"] for row in rows}
+
+    assert "Mapo Tofu" in names
+    assert "Kung Pao Chicken" in names
+    assert "Ginger Scallion Noodles" in names
